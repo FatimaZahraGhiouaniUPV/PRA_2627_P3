@@ -29,18 +29,18 @@ class HashTable: public Dict<V> {
     public:
         //Métodos de Dict.h
 	
-	void insert(string key, V value) override{
+	void insert(string key, V value) {
 		int cubeta = h(key); //Averiguar en qué cubeta le corresponde el valor
 		TableEntry<V> entry(key, value); //Crear la entrada de la clave y el valor (función TableEntry)
 		if (table[cubeta].search(entry) != -1){ //Usando la función search de ListLinked.h, utilizando el operador != de TableEntry.h
-			throw runtime_error("La clave " + key + "no está en el diccionario");
+			throw runtime_error("La clave " + key + " ya está en el diccionario");
 		}
 		table[cubeta].prepend(entry);
 		n++;
 
 	
 	}
-	V search(string key) override{
+	V search(string key) {
 		int cubeta = h(key); //llamar a h(key) para que devuelva en qué cubeta está la clave
 		int pos = table[cubeta].search(TableEntry<V>(key));//Con la cubeta, acceder a la tabla y esa cubeta, para luego buscar, una vez localizada la cubeta, qué elemento de la lista enlazada está relacionada con la clave
 		if (pos==-1){ //No existe
@@ -53,7 +53,7 @@ class HashTable: public Dict<V> {
 
 	
 	}
-	V remove(string key) override{
+	V remove(string key) {
 		int cubeta = h(key);
 		int pos = table[cubeta].search(TableEntry<V>(key));
 		if (pos==-1){
