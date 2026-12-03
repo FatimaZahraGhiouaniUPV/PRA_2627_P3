@@ -29,6 +29,7 @@ class BSTree {
 
 	BSNode<T>* insert(BSNode<T>* n, T e){
 		if (n==nullptr){
+			
 			return new BSNode<T>(e);
 		}
 		else if (n->elem==e){
@@ -40,6 +41,7 @@ class BSTree {
 		else{
 			n->left=insert(n->left, e);
 		}
+		
 		return n;
 	}
 
@@ -70,7 +72,10 @@ class BSTree {
 			
 			}
 			else{
-				n=(n->left != nullptr)? n->left : n->right;
+				BSNode<T>* aux=n;
+				n=(n->left!=nullptr)? n->left : n->right;
+				
+				delete aux;
 			}
 		
 		}
@@ -90,7 +95,10 @@ class BSTree {
 
 	BSNode<T>* remove_max(BSNode<T>* n){
 		if (n->right==nullptr){
-			return n->left;
+			BSNode<T>* aux=n;
+			BSNode<T>*leftNode=n->left;
+			delete aux;
+			return leftNode;
 		}
 		else{
 			n->right=remove_max(n->right);
@@ -117,7 +125,7 @@ class BSTree {
 	}
 
 	T search(T e) const{
-		return search(root, e).elem;
+		return search(root, e)->elem;
 	}
 	
 	T operator[](T e) const{
@@ -126,6 +134,7 @@ class BSTree {
 
 	void insert(T e){
 		root=insert(root, e);
+		nelem++;
 	}
 
 	friend ostream& operator<<(ostream &out, const BSTree<T> &bst){
@@ -135,6 +144,7 @@ class BSTree {
 
 	void remove(T e){
 		root=remove(root, e);
+		nelem--;
 	
 	}
 
