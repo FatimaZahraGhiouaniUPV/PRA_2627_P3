@@ -37,7 +37,7 @@ class BSTreeDict: public Dict<V> {
 
 	//Métodos propios
         BSTreeDict(){
-		tree= new BSTreeDict<TableEntry<V>>();
+		tree= new BSTree<TableEntry<V>>();
 	}
 	~BSTreeDict(){
 		delete tree;
